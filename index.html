@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A jar of little things</title>
+<meta name="claude:search" content="An interactive crush note. Open a sealed envelope, catch five fireflies that fly into a glowing jar, read a sweet message from each, then open a letter and answer whether you’d like to hang out. Starry twilight sky with a moon, hills and soft chimes.">
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--top:#c3ccfa;--bottom:#ffd6cc;--ink:#2b2350;--paper:#fffafc;--glow:#ffc531;--edge:#a86a00;--glass:#ffffff66;--hill:#c5a9da;--star:#fff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--top:#0b1035;--bottom:#46295f;--ink:#f7f0ff;--paper:#292252;--glow:#ffd95a;--edge:#ffefad;--glass:#ffffff14;--hill:#1a1236;--star:#fff6c9;color-scheme:dark}}
+:root[data-theme="dark"]{--top:#0b1035;--bottom:#46295f;--ink:#f7f0ff;--paper:#292252;--glow:#ffd95a;--edge:#ffefad;--glass:#ffffff14;--hill:#1a1236;--star:#fff6c9;color-scheme:dark}
+html,body{height:100%}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;overflow:hidden;background:linear-gradient(var(--top),var(--bottom));color:var(--ink);font:1.1rem/1.55 "Shantell Sans",cursive;text-align:center}
+main{position:relative;z-index:1;max-width:26rem;height:100%;margin:auto;padding:clamp(1rem,6vh,3.5rem) 1.25rem 1rem;overflow-y:auto}
+[hidden]{display:none!important}
+h1{font-size:2.1rem;font-weight:800;line-height:1.15;margin:.2em 0}
+p{margin:.6em 0}
+.star{position:fixed;width:4px;height:4px;border-radius:50%;background:var(--star);animation:twinkle 2.5s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+.moon{position:fixed;right:1.2rem;top:calc(env(safe-area-inset-top,0px) + 1rem);width:3.2rem;height:3.2rem;border-radius:50%;box-shadow:inset -13px 7px 0 var(--star)}
+.hill{position:fixed;bottom:-5rem;width:90vw;height:10rem;border-radius:50%;background:var(--hill)}
+.env{position:relative;width:16rem;height:10.5rem;margin:4.5rem auto 2rem;background:#fff0dc;border-radius:8px;perspective:600px;box-shadow:0 0 40px var(--glow)}
+.flap{position:absolute;inset:0 0 auto;height:6rem;background:#efcdab;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s}
+.seal{position:absolute;left:50%;top:6rem;translate:-50% -50%;width:4.5rem;height:4.5rem;border:0;border-radius:50%;background:#bd2f5b;color:#fff;font-size:2rem;cursor:pointer;animation:beat 1.3s infinite}
+@keyframes beat{50%{scale:1.14}}
+.opened .flap{transform:rotateX(180deg)}
+.opened .seal{opacity:0}
+#catch{display:flex;flex-direction:column;height:100%}
+.sky{position:relative;flex:1;min-height:9rem}
+.fly{position:absolute;width:60px;height:60px;border:0;background:none;cursor:pointer;border-radius:50%;animation:drift 4s ease-in-out infinite alternate}
+.fly::after,.dot{content:"";display:block;width:16px;height:16px;border-radius:50%;background:var(--glow);border:2px solid var(--edge);box-shadow:0 0 18px 8px var(--glow);margin:auto}
+@keyframes drift{35%{transform:translate(24px,-8px)}70%{transform:translate(-14px,-26px)}to{transform:translate(12px,10px)}}
+.flying{position:fixed;z-index:5}
+.lid{width:6.5rem;height:1rem;flex:none;margin:0 auto;background:var(--ink);border-radius:5px}
+.jar{width:9rem;height:min(8rem,18vh);flex:none;margin:0 auto;border:3px solid var(--ink);border-radius:1.2rem 1.2rem 2.5rem 2.5rem;background:var(--glass);display:flex;flex-wrap:wrap;gap:1.5rem;align-content:flex-end;justify-content:center;padding:1.2rem;transition:box-shadow .6s}
+.jar .dot{animation:twinkle 1.2s infinite alternate}
+#note{min-height:4.5em;display:flex;align-items:center;justify-content:center}
+#note span{background:#fff0dc;color:#2b2350;font-weight:600;padding:.6rem 1rem;border-radius:4px;rotate:-2deg;animation:pop .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes pop{from{scale:0}}
+.card{background:var(--paper);border-radius:6px;padding:1.5rem;margin:1rem 0;text-align:left;rotate:-1deg;box-shadow:0 0 30px var(--glow)}
+.card p{opacity:0;animation:in .9s forwards}
+.card p:nth-child(2){animation-delay:1.4s}.card p:nth-child(3){animation-delay:2.8s;font-weight:800}
+@keyframes in{from{opacity:0;translate:0 10px}to{opacity:1}}
+button.act{font:600 1.05rem "Shantell Sans",cursive;padding:.75rem 1.4rem;margin:.35rem;border-radius:2rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.soft{background:transparent;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--edge);outline-offset:3px}
+.heart{position:fixed;z-index:6;bottom:-3rem;pointer-events:none;animation:rise 3.5s ease-in forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card p{opacity:1}.heart{display:none}}
+#say label{display:block;margin-top:1rem}
+textarea{width:100%;margin:.6rem 0;padding:.7rem;font:1rem "Shantell Sans",cursive;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:.8rem;resize:vertical}
+</style>
+</head>
+<body>
+<div class="moon"></div>
+<div class="hill" style="left:-25vw"></div><div class="hill" style="right:-30vw;bottom:-6rem"></div>
+<main>
+<section id="cover">
+  <h1>Psst. This one’s for you.</h1>
+  <div class="env" id="env"><div class="flap"></div><button class="seal" id="seal" aria-label="Open the envelope">♥</button></div>
+  <p>Tap the heart to open it.</p>
+</section>
+
+<section id="catch" hidden>
+  <h1>Catch them all</h1>
+  <p id="status">Five fireflies are holding secrets about you.</p>
+  <div class="sky" id="sky"></div>
+  <div id="note" aria-live="polite"></div>
+  <div class="lid"></div>
+  <div class="jar" id="jar"></div>
+  <p><button class="act" id="open" hidden>Open my letter</button></p>
+</section>
+
+<section id="letter" hidden>
+  <h1>One more thing</h1>
+  <div class="card">
+    <p>I didn’t know how to say this out loud, so I made you a jar of it instead.</p>
+    <p>I like you. Ordinary days are better with you in them.</p>
+    <p>Would you like to hang out sometime, just us?</p>
+  </div>
+  <div id="choices">
+    <p><small>Tapping a button sends your answer to me.</small></p>
+    <button class="act" id="yes">Yes, I’d like that</button>
+    <button class="act soft" id="no">Let’s stay friends</button>
+  </div>
+  <p id="reply" aria-live="polite"></p>
+  <div id="say" hidden>
+    <label for="msg">What do you think of me? Share only if you want to.</label>
+    <textarea id="msg" rows="3" maxlength="1000" placeholder="Write anything here"></textarea>
+    <button class="act" id="sendmsg">Send my message</button>
+    <p id="msgstatus" aria-live="polite"><small>Your message gets sent to me.</small></p>
+  </div>
+  <button class="act soft" id="change" hidden>Change my answer</button>
+</section>
+</main>
+<script>
+// Paste your Web3Forms access key between the quotes
+const KEY="c95b295d-da74-4bbb-aa40-9b74e3d799e7";
+const notes=[
+ "Your laugh. I always notice it.",
+ "You’re easy to talk to, even when I’m nervous.",
+ "I love how you light up about things you care about.",
+ "A good day gets better when you show up.",
+ "I keep saving little things to tell you."];
+const spots=[[6,8],[72,4],[40,34],[10,64],[74,60]];
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=(tag,cls,parent)=>{const e=document.createElement(tag);e.className=cls;parent.appendChild(e);return e;};
+for(let i=0;i<40;i++){
+  const s=el('i','star',document.body);
+  s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*70}vh;animation-delay:${-Math.random()*4}s`;
+}
+let audio,caught=0,landed=0;
+function chime(freq){try{
+  audio=audio||new AudioContext();
+  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
+  o.frequency.value=freq;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.9);
+  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.9);
+}catch(e){}}
+$('seal').onclick=()=>{
+  chime(523);$('env').classList.add('opened');
+  setTimeout(()=>{$('cover').hidden=true;$('catch').hidden=false;},calm?0:900);
+};
+notes.forEach((text,i)=>{
+  const b=el('button','fly',$('sky'));
+  b.style.cssText=`left:${spots[i][0]}%;top:${spots[i][1]}%;animation-delay:${-i*1.1}s`;
+  b.setAttribute('aria-label','Catch firefly '+(i+1));
+  b.onclick=()=>{
+    const r=b.getBoundingClientRect(),j=$('jar').getBoundingClientRect();
+    const x=r.left+22,y=r.top+22,dx=j.left+j.width/2-x,dy=j.top+j.height/2-y;
+    b.style.visibility='hidden';b.disabled=true;
+    chime([587,659,740,880,1047][caught++]);
+    $('note').innerHTML='';el('span','',$('note')).textContent=text;
+    $('status').textContent=caught<5?`${caught} of 5 caught. The jar is getting brighter.`:'You caught them all.';
+    const f=el('span','dot flying',document.body);
+    f.style.left=x+'px';f.style.top=y+'px';
+    f.animate([{transform:'none'},{transform:`translate(${dx/2+50}px,${dy/2-50}px) scale(1.7)`},{transform:`translate(${dx}px,${dy}px)`}],{duration:calm?1:750,easing:'ease-in-out'}).onfinish=()=>{
+      f.remove();el('span','dot',$('jar'));
+      $('jar').style.boxShadow=`0 0 ${++landed*12}px ${landed*3}px var(--glow)`;
+      if(landed===5){$('sky').hidden=true;$('open').hidden=false;}
+    };
+  };
+});
+$('open').onclick=()=>{$('catch').hidden=true;$('letter').hidden=false;scrollTo(0,0);chime(784);};
+async function post(subject,message){
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:KEY,subject,message})});
+    return r.ok;
+  }catch(e){return false;}
+}
+async function answer(choice,text){
+  $('choices').hidden=true;$('say').hidden=false;$('reply').textContent=text+' Sending your answer…';
+  const sent=await post('Her answer: '+choice,choice);
+  $('reply').textContent=text+(sent?' Your answer is on its way to me.':' It didn’t send, so please message me.');
+  $('change').hidden=false;
+}
+$('sendmsg').onclick=async()=>{
+  const message=$('msg').value.trim();
+  if(!message){$('msgstatus').textContent='Write something first.';return;}
+  $('sendmsg').disabled=true;$('msgstatus').textContent='Sending…';
+  const sent=await post('Her message',message);
+  $('msgstatus').textContent=sent?'Sent. Thank you for telling me.':'It didn’t send. Please message me instead.';
+  $('sendmsg').disabled=false;
+};
+$('yes').onclick=()=>{
+  answer('Yes, I’d like that','You just made my whole week.');
+  [523,659,784,1047].forEach((n,i)=>setTimeout(()=>chime(n),i*140));
+  for(let i=0;i<35;i++){
+    const h=el('span','heart',document.body);
+    h.textContent=['💛','💗','✨'][i%3];
+    h.style.cssText=`left:${Math.random()*92}vw;font-size:${1+Math.random()*1.6}rem;animation-delay:${Math.random()*2}s`;
+    setTimeout(()=>h.remove(),6000);
+  }
+};
+$('no').onclick=()=>answer('Let’s stay friends','That’s okay. Thank you for reading it. Friends sounds good.');
+$('change').onclick=()=>{$('reply').textContent='';$('choices').hidden=false;$('change').hidden=true;};
+</script>
+</body>
+</html>
